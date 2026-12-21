@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, My Dudu! 💙</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  color: #36516d;
+  background: linear-gradient(145deg,#e5f4ff,#fff,#d8ebff);
+  text-align: center;
+}
+header { padding: 45px 18px 20px; }
+h1 { color: #5488b5; font-size: 32px; }
+h2 { color: #5488b5; }
+p { line-height: 1.8; }
+.card {
+  background: rgba(255,255,255,.85);
+  margin: 18px auto;
+  padding: 25px 20px;
+  width: 90%;
+  max-width: 460px;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px #9dbbd833;
+}
+.bears { font-size: 65px; margin: 12px; }
+button {
+  border: 0;
+  border-radius: 25px;
+  background: #80b5e4;
+  color: white;
+  padding: 13px 22px;
+  margin: 7px;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover { background: #5488b5; }
+.hidden { display: none; }
+.cake { font-size: 75px; margin: 15px; }
+.letter {
+  background: #f5faff;
+  padding: 18px;
+  border: 2px dashed #a5c9e9;
+  border-radius: 15px;
+  white-space: pre-line;
+}
+footer { padding: 25px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bears">🧸💙🧸</div>
+  <h1>Happy Birthday!</h1>
+  <p>A little surprise made with love ♡</p>
+</header>
+
+<section class="card" id="welcome">
+  <h2>Hi, My Dudu! 💌</h2>
+  <p>Hari ini adalah hari spesial seseorang yang sangat berharga.</p>
+  <p>Aku punya sesuatu untuk kamu...</p>
+  <button onclick="showPage('birthday')">Open Your Gift 🎁</button>
+</section>
+
+<section class="card hidden" id="birthday">
+  <h2>It's Your Special Day! 🎂</h2>
+  <div class="cake" id="cake">🎂</div>
+  <p>Tiup lilinnya dengan menekan tombol di bawah!</p>
+  <button onclick="blowCandle()">Tiup Lilin 🕯️</button>
+  <p id="candleText"></p>
+  <button onclick="showPage('game')">Lanjut yuk 💙</button>
+</section>
+
+<section class="card hidden" id="game">
+  <h2>Mini Game! 🧩</h2>
+  <p>Menurut kamu, hadiah paling indah hari ini apa?</p>
+  <button onclick="answer(false)">Uang 💵</button>
+  <button onclick="answer(true)">Kamu yang bahagia 💙</button>
+  <button onclick="answer(false)">Kue 🍰</button>
+  <p id="gameText"></p>
+  <button id="nextGame" class="hidden" onclick="showPage('letter')">Buka surat rahasia 💌</button>
+</section>
+
+<section class="card hidden" id="letter">
+  <h2>A Little Letter For You 💌</h2>
+  <div class="bears">🐻‍❄️💗🐻</div>
+  <button onclick="openLetter()">Buka amplop ✉️</button>
+  <div id="letterText" class="letter hidden">
+Happy Birthday, Dudu! 💙
+
+Selamat bertambah usia!
+Semoga hari-harimu selalu dipenuhi kebahagiaan,
+kesehatan, dan banyak hal baik.
+
+Terima kasih sudah menjadi seseorang
+yang begitu spesial.
+
+Semoga semua harapan baikmu
+bisa menjadi kenyataan.
+
+Always wishing you the best! ♡
+  </div>
+  <button onclick="showPage('final')">Ada satu kejutan lagi 🎁</button>
+</section>
+
+<section class="card hidden" id="final">
+  <h2>One Last Surprise! 💙</h2>
+  <div class="bears">🧸🎀🧸</div>
+  <p>Happy Birthday, my favorite person!</p>
+  <p>Semoga senyummu selalu punya banyak alasan untuk hadir.</p>
+  <h2>With love, always ♡</h2>
+  <p>Made specially for you.</p>
+  <button onclick="showPage('welcome')">Ulangi dari awal ↻</button>
+</section>
+
+<footer>Made with ♡ for someone special</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.card').forEach(card => {
+    card.classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+
+function blowCandle() {
+  document.getElementById('cake').textContent = '🍰';
+  document.getElementById('candleText').textContent =
+    'Yay! Make a wish! Semoga semua impianmu terwujud! ✨';
+}
+
+function answer(correct) {
+  document.getElementById('gameText').textContent = correct
+    ? 'Benar! Semoga kamu selalu bahagia! 💙'
+    : 'Hehe, coba pikirkan lagi! Pilih yang paling berarti yaa ♡';
+  document.getElementById('nextGame').classList.toggle('hidden',!correct);
+}
+
+function openLetter() {
+  document.getElementById('letterText').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
